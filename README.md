@@ -1,16 +1,13 @@
 # SnapWin
 
-Window snapping for **Windows 3.1 / 3.11**: drag a window to a screen edge
+Window snapping for **Windows 3.1, 3.11 and 98**: drag a window to a screen edge
 or corner, or press a shortcut, and it fills half or a quarter of the screen,
 or is maximized; shortcuts also restore and minimize it.
 
 **[Download the latest version](https://github.com/siciliajuan/snapwin/releases/latest)**
-(`SNAPW27.ZIP`, ready to install: no compiling needed)
+(`SNAPW28.ZIP`, ready to install: no compiling needed)
 
-
-![SnapWin in action: drag to an edge, a corner, the top, and keyboard shortcuts (recorded under Wine)](doc/snapwin-demo.gif)
-
-![SnapWin settings dialog, opened from Control Panel (screenshot taken under Wine)](doc/applet.png)
+![SnapWin settings dialog, opened from Control Panel on Windows 98](doc/applet.png)
 
 - **Halves**: drop a window on the left or right edge of the screen.
 - **Quarters**: drop it in a corner.
@@ -36,16 +33,21 @@ or is maximized; shortcuts also restore and minimize it.
   icon and no Task List entry.
 - **Tiny**: about 28 KB in total, written in C against the Win16 API.
 
-Requires Windows 3.1 or later (Windows 3.0 has no `SetWindowsHookEx`).
-Earlier releases were tested on a Pentium running Windows 3.1; every release
-is tested under Wine (see [Testing](#testing)).
+Runs on **Windows 3.1, 3.11, Windows for Workgroups and Windows 98**
+(Windows 3.0 has no `SetWindowsHookEx`). Tested on a Pentium running
+Windows 3.1, and on Windows 98, where it works with both 16-bit and 32-bit
+programs, snapped windows stay clear of the taskbar, and the Control Panel
+applet works. Every release is also tested under Wine (see
+[Testing](#testing)). Windows 95 and Me have not been tested; Windows NT,
+2000 and XP are not expected to work, because there the hooks of 16-bit
+programs do not reach 32-bit programs.
 
 ## Installing
 
 1. Download `SNAPWxx.ZIP` from the
    [latest release](https://github.com/siciliajuan/snapwin/releases/latest).
 2. Unzip it (on a modern PC or with PKUNZIP) and copy the files to a
-   floppy or to a directory on the Windows 3.1 machine.
+   floppy or to a directory on the Windows 3.1 or 98 machine.
 3. In Program Manager choose **File > Run > SETUP.EXE**.
 
 Run `SETUP.EXE` again to upgrade or uninstall. End-user documentation is in

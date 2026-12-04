@@ -1,5 +1,5 @@
-SnapWin 2.7 - Window snapping for Windows 3.1 / 3.11
-=====================================================
+SnapWin 2.8 - Window snapping for Windows 3.1, 3.11 and 98
+==========================================================
 
 WHAT IT DOES
 Drag a window and drop it:
@@ -32,7 +32,8 @@ can be minimized but not maximized).
 MDI windows (documents inside an application) are not touched.
 
 REQUIREMENTS
-Windows 3.1, 3.11 or Windows for Workgroups. (Windows 3.0 is not supported.)
+Windows 3.1, 3.11, Windows for Workgroups or Windows 98.
+(Windows 3.0 is not supported. Windows 95 and Me have not been tested.)
 
 INSTALLING AND UPGRADING
 1. Close Control Panel if it is open.

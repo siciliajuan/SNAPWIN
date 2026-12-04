@@ -28,7 +28,7 @@ BEGIN
     L_STR + IDS_CPL_NAME,      "SnapWin"
     L_STR + IDS_CPL_INFO,      "Ajusta las ventanas a media pantalla o a un cuadrante"
     L_STR + IDS_CPL_CAPTION,   "SnapWin %s - Ajuste de ventanas"
-    L_STR + IDS_CPL_LICENSE,   "%s - Licencia MIT"
+    L_STR + IDS_CPL_LICENSE,   "%s - MIT"
     L_STR + IDS_CPL_ERR_NOMOD, "El atajo %s debe incluir Ctrl o Alt;\nsi no, esa tecla dejaría de funcionar en todos los programas."
     L_STR + IDS_CPL_ERR_DUP,   "El atajo %s y el %s son iguales."
     L_STR + IDS_CPL_LANG_AUTO, "Automático (según Windows)"

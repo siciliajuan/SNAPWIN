@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8
+
+- Windows 98 is now listed as supported: tested with 16-bit and 32-bit
+  programs, the taskbar and the Control Panel applet.
+- Applet: the copyright line now reads "Copyright (c) 2026 Juan Sicilia -
+  MIT" in both languages; the longer text was cut off on Windows 98.
+- The documentation screenshot of the applet now comes from Windows 98.
+
 ## 2.7
 
 - Applet fixed for 640x480: on real Windows 3.1 its lower part, including

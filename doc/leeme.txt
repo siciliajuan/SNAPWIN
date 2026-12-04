@@ -1,5 +1,5 @@
-SnapWin 2.7 - Ajuste de ventanas para Windows 3.1 / 3.11
-=========================================================
+SnapWin 2.8 - Ajuste de ventanas para Windows 3.1, 3.11 y 98
+============================================================
 
 QUÉ HACE
 Arrastra una ventana y suéltala:
@@ -33,7 +33,8 @@ ejemplo, se puede minimizar pero no maximizar).
 Las ventanas MDI (documentos dentro de un programa) no se tocan.
 
 REQUISITOS
-Windows 3.1, 3.11 o Windows para Trabajo en Grupo. (No funciona en 3.0.)
+Windows 3.1, 3.11, Windows para Trabajo en Grupo o Windows 98.
+(No funciona en 3.0. No se ha probado en Windows 95 ni en Me.)
 
 INSTALACIÓN Y ACTUALIZACIÓN
 1. Cierra el Panel de control si está abierto.

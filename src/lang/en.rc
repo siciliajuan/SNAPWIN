@@ -30,7 +30,7 @@ BEGIN
     L_STR + IDS_CPL_NAME,      "SnapWin"
     L_STR + IDS_CPL_INFO,      "Snaps windows to half or a quarter of the screen"
     L_STR + IDS_CPL_CAPTION,   "SnapWin %s - Window Snapping"
-    L_STR + IDS_CPL_LICENSE,   "%s - MIT License"
+    L_STR + IDS_CPL_LICENSE,   "%s - MIT"
     L_STR + IDS_CPL_ERR_NOMOD, "The %s shortcut must include Ctrl or Alt;\notherwise that key would stop working in every program."
     L_STR + IDS_CPL_ERR_DUP,   "The %s and %s shortcuts are the same."
     L_STR + IDS_CPL_LANG_AUTO, "Automatic (Windows setting)"
