@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.9
+
+- Fixed: on Windows 95/98/Me, windows snapped to a half or a quarter went
+  under the taskbar. They now fit the work area, wherever the taskbar is.
+  On Windows 3.1 nothing changes.
+- Windows 95 and Me are now listed as supported (tested), alongside
+  3.1, 3.11/WfW and 98. A compatibility table opens the README, and the
+  readmes give the Windows 95/98/Me equivalents of every instruction.
+- The installer prompt and the version information now name every
+  supported Windows, not only 3.1x.
+- Corrected the 2.8 documentation, which wrongly said snapped windows
+  stayed clear of the taskbar on Windows 98.
+
 ## 2.8
 
 - Windows 98 is now listed as supported: tested with 16-bit and 32-bit

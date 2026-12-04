@@ -1,5 +1,5 @@
-SnapWin 2.8 - Ajuste de ventanas para Windows 3.1, 3.11 y 98
-============================================================
+SnapWin 2.9 - Ajuste de ventanas para Windows 3.1x, 95, 98 y Me
+===============================================================
 
 QUÉ HACE
 Arrastra una ventana y suéltala:
@@ -33,12 +33,18 @@ ejemplo, se puede minimizar pero no maximizar).
 Las ventanas MDI (documentos dentro de un programa) no se tocan.
 
 REQUISITOS
-Windows 3.1, 3.11, Windows para Trabajo en Grupo o Windows 98.
-(No funciona en 3.0. No se ha probado en Windows 95 ni en Me.)
+Funciona en todos estos, con los mismos ficheros:
+  Windows 3.1 (probado), Windows 3.11 y Windows para Trabajo en Grupo,
+  Windows 95 (probado), Windows 98 (probado) y Windows Me (probado).
+En Windows 95/98/Me funciona con programas de 16 y de 32 bits, y las
+ventanas ajustadas no tapan la barra de tareas.
+No compatible con: Windows 3.0, Windows NT, 2000 ni XP.
 
 INSTALACIÓN Y ACTUALIZACIÓN
 1. Cierra el Panel de control si está abierto.
-2. En el Administrador de programas: Archivo > Ejecutar > SETUP.EXE
+2. Ejecuta SETUP.EXE:
+   - Windows 3.x: en el Administrador de programas, Archivo > Ejecutar
+   - Windows 95/98/Me: Inicio > Ejecutar, o haz doble clic en él
 3. Si ya tenías una versión anterior, elige "Sí" (Reinstalar / actualizar).
    Tu configuración se conserva, también la de las versiones 1.x/2.x en
    español.
@@ -46,7 +52,8 @@ INSTALACIÓN Y ACTUALIZACIÓN
 SETUP.EXE copia SNAPHOOK.DLL, SNAPWIN.EXE y SNAPCFG.CPL al directorio
 SYSTEM de Windows y añade SNAPWIN.EXE a la línea "load=" de WIN.INI.
 Los demás programas de esa línea se conservan.
-SnapWin no tiene ventana ni icono, y no aparece en la Lista de tareas.
+SnapWin no tiene ventana ni icono, y no aparece en la Lista de tareas
+(Windows 3.x) ni en la barra de tareas (Windows 95/98/Me).
 
 CONFIGURACIÓN
 Panel de control > icono "SnapWin":
@@ -57,8 +64,9 @@ Panel de control > icono "SnapWin":
   Cada atajo debe llevar Ctrl o Alt, y no puede haber dos iguales.
   Se recomienda Ctrl+Alt+tecla: los atajos solo con Alt pueden activar
   la barra de menús del programa.
-- Elegir el idioma: Automático (según el idioma de Windows, en Panel de
-  control > Internacional), English o Español.
+- Elegir el idioma: Automático (según el idioma de Windows: Panel de
+  control > Internacional en Windows 3.x, o Configuración regional en
+  Windows 95/98/Me), English o Español.
 Los cambios se aplican al momento (el idioma, la próxima vez que se abra
 el applet). Se guardan en WINDOWS\SNAPWIN.INI.
 
@@ -70,7 +78,8 @@ fichero en inglés.
 DESINSTALACIÓN
 Ejecuta otra vez SETUP.EXE y elige "No" (Desinstalar). SNAPWIN.INI se
 conserva.
-Para pararlo temporalmente: Archivo > Ejecutar > SNAPWIN.EXE /QUIT
+Para pararlo temporalmente, ejecuta SNAPWIN.EXE /QUIT (Archivo > Ejecutar
+en Windows 3.x, Inicio > Ejecutar en Windows 95/98/Me).
 
 FICHEROS
 SNAPHOOK.DLL  Ganchos del sistema (teclado y mensajes de ventana)

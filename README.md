@@ -1,11 +1,26 @@
 # SnapWin
 
-Window snapping for **Windows 3.1, 3.11 and 98**: drag a window to a screen edge
-or corner, or press a shortcut, and it fills half or a quarter of the screen,
-or is maximized; shortcuts also restore and minimize it.
+Window snapping for **Windows 3.1, 3.11, 95, 98 and Me**: drag a window to
+a screen edge or corner, or press a shortcut, and it fills half or a quarter
+of the screen, or is maximized; shortcuts also restore and minimize it.
 
 **[Download the latest version](https://github.com/siciliajuan/snapwin/releases/latest)**
-(`SNAPW28.ZIP`, ready to install: no compiling needed)
+(`SNAPW29.ZIP`, ready to install: no compiling needed)
+
+**One download for every 16-bit-capable Windows from 3.1 to Me:**
+
+| Windows                        | Works | Notes |
+|--------------------------------|-------|-------|
+| Windows 3.1                    | Yes   | Tested on real hardware (Pentium) |
+| Windows 3.11 / for Workgroups  | Yes   | Same system as 3.1; not yet tested on real hardware |
+| Windows 95                     | Yes   | Tested |
+| Windows 98                     | Yes   | Tested |
+| Windows Me                     | Yes   | Tested |
+| Windows 3.0                    | No    | It lacks the system hooks SnapWin needs |
+| Windows NT, 2000, XP           | No    | Not expected to work: their 16-bit hooks do not reach 32-bit programs |
+
+On Windows 95, 98 and Me it works with both 16-bit and 32-bit programs,
+and snapped windows stay clear of the taskbar.
 
 ![SnapWin settings dialog, opened from Control Panel on Windows 98](doc/applet.png)
 
@@ -33,22 +48,17 @@ or is maximized; shortcuts also restore and minimize it.
   icon and no Task List entry.
 - **Tiny**: about 28 KB in total, written in C against the Win16 API.
 
-Runs on **Windows 3.1, 3.11, Windows for Workgroups and Windows 98**
-(Windows 3.0 has no `SetWindowsHookEx`). Tested on a Pentium running
-Windows 3.1, and on Windows 98, where it works with both 16-bit and 32-bit
-programs, snapped windows stay clear of the taskbar, and the Control Panel
-applet works. Every release is also tested under Wine (see
-[Testing](#testing)). Windows 95 and Me have not been tested; Windows NT,
-2000 and XP are not expected to work, because there the hooks of 16-bit
-programs do not reach 32-bit programs.
+See the compatibility table at the top. Every release is also tested under
+Wine (see [Testing](#testing)).
 
 ## Installing
 
 1. Download `SNAPWxx.ZIP` from the
    [latest release](https://github.com/siciliajuan/snapwin/releases/latest).
 2. Unzip it (on a modern PC or with PKUNZIP) and copy the files to a
-   floppy or to a directory on the Windows 3.1 or 98 machine.
-3. In Program Manager choose **File > Run > SETUP.EXE**.
+   floppy or to a directory on the Windows machine.
+3. Run `SETUP.EXE`: in Program Manager, **File > Run** (Windows 3.x), or
+   **Start > Run** / double-click (Windows 95/98/Me).
 
 Run `SETUP.EXE` again to upgrade or uninstall. End-user documentation is in
 [`doc/readme.txt`](doc/readme.txt) (English) and
@@ -272,6 +282,12 @@ These caused real bugs or near misses in this project:
   the applet fitted 640x480 under Wine but its buttons were off screen on
   real hardware. The dialog is now 200 units tall, and the Wine setup
   below reproduces the real size.
+- **The taskbar.** `SM_CXSCREEN`/`SM_CYSCREEN` are the whole screen, so on
+  Windows 95/98/Me snapped windows went under the taskbar (up to 2.8).
+  `GetSnapArea()` in `snapwin.c` asks for the work area with
+  `SystemParametersInfo(SPI_GETWORKAREA)` and falls back to the whole
+  screen when that fails, as on Windows 3.1. Maximize was never affected:
+  Windows itself fits maximized windows to the work area.
 - **Swallowed shortcuts.** The keyboard hook returns 1 for a matching key,
   so the application never sees it. That is why the applet refuses
   shortcuts without Ctrl or Alt: a bare key would stop working everywhere.
@@ -324,6 +340,9 @@ application.
 Manual checklist before a release:
 
 - [ ] All nine shortcuts, on a resizable and a fixed-size window
+- [ ] On Windows 9x, halves and quarters stay clear of the taskbar
+      (try it at the bottom and at another edge); on Windows 3.1 they still
+      use the whole screen
 - [ ] Drag to both side edges (mid-height), to the top edge (middle), and
       to all four corners via both edges
 - [ ] A normal drag (not at an edge) does not snap

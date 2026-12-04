@@ -50,8 +50,8 @@ BEGIN
             VALUE "OriginalFilename", VI_FILENAME
             VALUE "ProductName",      "SnapWin"
             VALUE "ProductVersion",   SNAPWIN_VERSION
-            /* 72 characters: explicit NUL. Must end with SNAPWIN_URL. */
-            VALUE "Comments",         "Window snapping for Windows 3.1x. https://github.com/siciliajuan/snapwin\0"
+            /* 87 characters: plain. Must end with SNAPWIN_URL. */
+            VALUE "Comments",         "Window snapping for Windows 3.1x, 95, 98 and Me. https://github.com/siciliajuan/snapwin"
         END
     END
     BLOCK "VarFileInfo"

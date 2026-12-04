@@ -18,16 +18,43 @@ LRESULT __export FAR PASCAL SnapWndProc(HWND, UINT, WPARAM, LPARAM);
 
 /*
  * Moves the window to the requested position (SNAP_*).
- * Resizable window -> half or quarter of the screen.
+ * Resizable window -> half or quarter of the snap area (see GetSnapArea).
  * Fixed-size window (dialogs, Calculator...) -> only pushed to that side/corner.
  * SNAP_MAXIMIZE / SNAP_MINIMIZE -> only windows with a maximize / minimize
  * button. SNAP_RESTORE -> only maximized or minimized windows.
  */
+/* Windows 95 and later: SystemParametersInfo action that returns the work
+   area (the screen minus the taskbar). Not in the Win16 headers. */
+#ifndef SPI_GETWORKAREA
+#define SPI_GETWORKAREA 48
+#endif
+
+/*
+ * The area windows are snapped into: the work area on Windows 95/98/Me, so
+ * snapped windows do not go under the taskbar (wherever it is), or the
+ * whole screen on Windows 3.1, which has no taskbar and does not know
+ * SPI_GETWORKAREA. The answer is only trusted if it is a sensible
+ * rectangle inside the screen.
+ */
+static void GetSnapArea(RECT FAR *ra)
+{
+    int  cx = GetSystemMetrics(SM_CXSCREEN);
+    int  cy = GetSystemMetrics(SM_CYSCREEN);
+    RECT wa;
+
+    SetRect(ra, 0, 0, cx, cy);
+    SetRect(&wa, 0, 0, 0, 0);
+    if (SystemParametersInfo(SPI_GETWORKAREA, 0, (VOID FAR *)&wa, 0)
+        && wa.left >= 0 && wa.top >= 0 && wa.right <= cx && wa.bottom <= cy
+        && wa.right - wa.left >= cx / 2 && wa.bottom - wa.top >= cy / 2)
+        *ra = wa;
+}
+
 static void SnapWindow(HWND hwnd, int pos)
 {
     LONG style;
-    RECT rc;
-    int  cxScr, cyScr, x, y, w, h;
+    RECT rc, area;
+    int  ax, ay, aw, ah, x, y, w, h;
     BOOL right, bottom, quadrant;
     UINT flags = SWP_NOZORDER | SWP_NOACTIVATE;
 
@@ -57,30 +84,33 @@ static void SnapWindow(HWND hwnd, int pos)
     if (IsIconic(hwnd) || IsZoomed(hwnd))
         ShowWindow(hwnd, SW_RESTORE);
 
-    cxScr    = GetSystemMetrics(SM_CXSCREEN);
-    cyScr    = GetSystemMetrics(SM_CYSCREEN);
+    GetSnapArea(&area);
+    ax       = area.left;
+    ay       = area.top;
+    aw       = area.right - area.left;
+    ah       = area.bottom - area.top;
     quadrant = pos >= SNAP_TOPLEFT;
     right    = (pos == SNAP_RIGHT || pos == SNAP_TOPRIGHT || pos == SNAP_BOTRIGHT);
     bottom   = (pos == SNAP_BOTLEFT || pos == SNAP_BOTRIGHT);
 
     if (style & WS_THICKFRAME) {
         /* The right/bottom part gets the extra pixel when the size is odd */
-        w = right  ? cxScr - cxScr / 2 : cxScr / 2;
-        h = !quadrant ? cyScr : (bottom ? cyScr - cyScr / 2 : cyScr / 2);
-        x = right  ? cxScr / 2 : 0;
-        y = bottom ? cyScr / 2 : 0;
+        w = right  ? aw - aw / 2 : aw / 2;
+        h = !quadrant ? ah : (bottom ? ah - ah / 2 : ah / 2);
+        x = ax + (right  ? aw / 2 : 0);
+        y = ay + (bottom ? ah / 2 : 0);
     } else {
         GetWindowRect(hwnd, &rc);
         w = rc.right - rc.left;
         h = rc.bottom - rc.top;
-        x = right ? cxScr - w : 0;
+        x = right ? ax + aw - w : ax;
         if (quadrant)
-            y = bottom ? cyScr - h : 0;
+            y = bottom ? ay + ah - h : ay;
         else {
             y = rc.top;                       /* half: keep the vertical position */
-            if (y + h > cyScr) y = cyScr - h;
+            if (y + h > ay + ah) y = ay + ah - h;
         }
-        if (y < 0) y = 0;
+        if (y < ay) y = ay;
         flags |= SWP_NOSIZE;
     }
     SetWindowPos(hwnd, NULL, x, y, w, h, flags);

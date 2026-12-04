@@ -1,5 +1,5 @@
-SnapWin 2.8 - Window snapping for Windows 3.1, 3.11 and 98
-==========================================================
+SnapWin 2.9 - Window snapping for Windows 3.1x, 95, 98 and Me
+=============================================================
 
 WHAT IT DOES
 Drag a window and drop it:
@@ -32,19 +32,26 @@ can be minimized but not maximized).
 MDI windows (documents inside an application) are not touched.
 
 REQUIREMENTS
-Windows 3.1, 3.11, Windows for Workgroups or Windows 98.
-(Windows 3.0 is not supported. Windows 95 and Me have not been tested.)
+Works on all of these, with the same files:
+  Windows 3.1 (tested), Windows 3.11 and Windows for Workgroups,
+  Windows 95 (tested), Windows 98 (tested) and Windows Me (tested).
+On Windows 95/98/Me it works with 16-bit and 32-bit programs, and snapped
+windows stay clear of the taskbar.
+Not supported: Windows 3.0, Windows NT, 2000 and XP.
 
 INSTALLING AND UPGRADING
 1. Close Control Panel if it is open.
-2. In Program Manager: File > Run > SETUP.EXE
+2. Run SETUP.EXE:
+   - Windows 3.x: in Program Manager, File > Run > SETUP.EXE
+   - Windows 95/98/Me: Start > Run > SETUP.EXE, or double-click it
 3. If an earlier version is installed, choose "Yes" (Reinstall / upgrade).
    Your settings are kept, including those of the Spanish 1.x/2.x releases.
 
 SETUP.EXE copies SNAPHOOK.DLL, SNAPWIN.EXE and SNAPCFG.CPL to the Windows
 SYSTEM directory and adds SNAPWIN.EXE to the "load=" line of WIN.INI.
 Any other programs on that line are kept.
-SnapWin has no window, no icon and does not appear in the Task List.
+SnapWin has no window and no icon, and does not appear in the Task List
+(Windows 3.x) or on the taskbar (Windows 95/98/Me).
 
 SETTINGS
 Control Panel > "SnapWin" icon:
@@ -55,8 +62,9 @@ Control Panel > "SnapWin" icon:
   Every shortcut must include Ctrl or Alt, and no two may be the same.
   Ctrl+Alt+key is recommended: Alt-only shortcuts can activate the
   application's menu bar.
-- Choose the language: Automatic (follows the Windows language set in
-  Control Panel > International), English or Español.
+- Choose the language: Automatic (follows the Windows language, set in
+  Control Panel > International on Windows 3.x, or Regional Settings on
+  Windows 95/98/Me), English or Español.
 Changes take effect immediately (the language, the next time the applet
 is opened). They are stored in WINDOWS\SNAPWIN.INI.
 
@@ -66,7 +74,8 @@ to Spanish, and English otherwise. LEEME.TXT is this file in Spanish.
 
 UNINSTALLING
 Run SETUP.EXE again and choose "No" (Uninstall). SNAPWIN.INI is kept.
-To stop SnapWin temporarily: File > Run > SNAPWIN.EXE /QUIT
+To stop SnapWin temporarily, run SNAPWIN.EXE /QUIT (File > Run on
+Windows 3.x, Start > Run on Windows 95/98/Me).
 
 FILES
 SNAPHOOK.DLL  System hooks (keyboard and window messages)

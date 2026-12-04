@@ -157,7 +157,7 @@ STRINGTABLE
 BEGIN
     L_STR + IDS_SETUP_TITLE,     "SnapWin Setup"
     L_STR + IDS_SETUP_NEEDWIN31, "SnapWin requires Windows 3.1 or later."
-    L_STR + IDS_SETUP_ASK,       "Install SnapWin %s?\n\nSnaps windows to half or a quarter of the screen\non Windows 3.1x.\n\n%s\nFree software, MIT License."
+    L_STR + IDS_SETUP_ASK,       "Install SnapWin %s?\n\nSnaps windows to half or a quarter of the screen\non Windows 3.1x, 95, 98 and Me.\n\n%s\nFree software, MIT License."
     L_STR + IDS_SETUP_ALREADY,   "SnapWin is already installed.\n\nYes = Reinstall / upgrade to %s\nNo = Uninstall\nCancel = Exit"
     L_STR + IDS_SETUP_COPYFAIL,  "The files could not be copied to the Windows SYSTEM directory.\nMake sure SNAPHOOK.DLL, SNAPWIN.EXE and SNAPCFG.CPL are in the same directory as SETUP.EXE."
     L_STR + IDS_SETUP_DONE,      "SnapWin has been installed and is now running.\n\n- Drag a window to the left or right edge: half screen.\n- Drag it into a corner: quarter screen.\n- Drag it to the top edge: maximize."

@@ -155,7 +155,7 @@ STRINGTABLE
 BEGIN
     L_STR + IDS_SETUP_TITLE,     "Instalación de SnapWin"
     L_STR + IDS_SETUP_NEEDWIN31, "SnapWin necesita Windows 3.1 o superior."
-    L_STR + IDS_SETUP_ASK,       "¿Instalar SnapWin %s?\n\nAjusta las ventanas a media pantalla\no a un cuadrante en Windows 3.1x.\n\n%s\nSoftware libre, licencia MIT."
+    L_STR + IDS_SETUP_ASK,       "¿Instalar SnapWin %s?\n\nAjusta las ventanas a media pantalla\no a un cuadrante en Windows 3.1x, 95, 98 y Me.\n\n%s\nSoftware libre, licencia MIT."
     L_STR + IDS_SETUP_ALREADY,   "SnapWin ya está instalado.\n\nSí = Reinstalar / actualizar a %s\nNo = Desinstalar\nCancelar = Salir"
     L_STR + IDS_SETUP_COPYFAIL,  "No se pudieron copiar los ficheros al directorio SYSTEM de Windows.\nComprueba que SNAPHOOK.DLL, SNAPWIN.EXE y SNAPCFG.CPL están en el mismo directorio que SETUP.EXE."
     L_STR + IDS_SETUP_DONE,      "SnapWin se ha instalado y ya está funcionando.\n\n- Arrastra una ventana al borde izquierdo o derecho: media pantalla.\n- Arrástrala a una esquina: ocupa ese cuadrante.\n- Arrástrala al borde superior: se maximiza."
